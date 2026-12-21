@@ -240,7 +240,7 @@ class MinimalWasherCard extends LitElement {
   }
 
   getCardSize() {
-    return 3;
+    return 5;
   }
 
   _formatTime(rawVal) {
@@ -629,29 +629,32 @@ class MinimalWasherCard extends LitElement {
 
   static styles = css`
     :host {
-      display: flex;
-      justify-content: center;
+      display: block;
       box-sizing: border-box;
       width: 100%;
       height: 100%;
+      min-height: 0;
     }
 
     .washer-card {
       container-type: inline-size;
       border-radius: var(--ha-card-border-radius, 12px);
-      padding: 6px 10px 4px 10px;
+      padding: clamp(4px, 2.4cqi, 10px) clamp(6px, 3.2cqi, 12px) clamp(4px, 2.4cqi, 10px);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: clamp(4px, 2cqi, 8px);
       box-sizing: border-box;
       user-select: none;
       position: relative;
+      overflow: hidden;
       background: var(--mwc-card-bg);
       border: 1px solid var(--mwc-card-border);
       box-shadow: var(--mwc-card-shadow);
       transition: background 0.3s ease, border-color 0.3s ease;
       width: 100%;
       height: 100%;
+      min-height: 0;
+      aspect-ratio: 4 / 5;
       margin: 0;
       justify-content: flex-start;
     }
@@ -702,7 +705,7 @@ class MinimalWasherCard extends LitElement {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: clamp(3px, 2cqi, 8px);
       position: relative;
       z-index: 5;
       width: 100%;
@@ -712,12 +715,12 @@ class MinimalWasherCard extends LitElement {
     .display-panel {
       background: var(--mwc-display-bg);
       border: 1px solid var(--mwc-display-border);
-      border-radius: 12px;
-      padding: 6px 10px;
+      border-radius: clamp(7px, 3.8cqi, 14px);
+      padding: clamp(3px, 1.8cqi, 8px) clamp(5px, 2.8cqi, 12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: clamp(4px, 2.5cqi, 10px);
       width: 100%;
       box-sizing: border-box;
     }
@@ -735,42 +738,6 @@ class MinimalWasherCard extends LitElement {
       text-align: right;
     }
 
-    @container (max-width: 290px) {
-      .washer-card {
-        padding: 6px 8px 8px 8px;
-        gap: 6px;
-      }
-      .dashboard-top {
-        gap: 4px;
-      }
-      .display-panel {
-        padding: 4px 6px;
-        border-radius: 9px;
-      }
-      .display-label {
-        font-size: 0.54rem;
-      }
-      .display-value {
-        font-size: 0.80rem;
-      }
-      .knob-container {
-        width: 44px;
-        height: 44px;
-      }
-      .knob-body {
-        width: 36px;
-        height: 36px;
-      }
-      .knob-led {
-        width: 3px;
-        height: 3px;
-        top: 3px;
-      }
-      .drum-outer-frame {
-        border-width: 5px;
-      }
-    }
-
     .display-header-row {
       display: flex;
       align-items: center;
@@ -780,7 +747,7 @@ class MinimalWasherCard extends LitElement {
     }
 
     .display-label {
-      font-size: 0.64rem;
+      font-size: clamp(7.5px, 3.8cqi, 12px);
       font-weight: 600;
       letter-spacing: 0.6px;
       color: var(--mwc-label-color);
@@ -790,7 +757,7 @@ class MinimalWasherCard extends LitElement {
     }
 
     .display-value {
-      font-size: 0.94rem;
+      font-size: clamp(10.5px, 5.5cqi, 17px);
       font-weight: 700;
       color: var(--mwc-value-color);
       letter-spacing: 0.3px;
@@ -801,13 +768,13 @@ class MinimalWasherCard extends LitElement {
     }
 
     .time-value {
-      font-size: clamp(0.78rem, 2.9cqi, 0.94rem);
+      font-size: clamp(10.5px, 5.5cqi, 17px);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.4px;
     }
 
     .cycle-value {
-      font-size: clamp(0.72rem, 2.5cqi, 0.86rem);
+      font-size: clamp(9px, 5.05cqi, 15.5px);
       line-height: 1.15;
       white-space: normal;
       display: -webkit-box;
@@ -833,8 +800,8 @@ class MinimalWasherCard extends LitElement {
 
     .knob-container {
       position: relative;
-      width: 52px;
-      height: 52px;
+      width: clamp(36px, 19.1cqi, 64px);
+      height: clamp(36px, 19.1cqi, 64px);
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -866,8 +833,8 @@ class MinimalWasherCard extends LitElement {
     }
 
     .knob-body {
-      width: 43px;
-      height: 43px;
+      width: 82%;
+      height: 82%;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 50%, var(--mwc-knob-inner-bg) 0%, var(--mwc-knob-bg) 100%);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.1);
@@ -880,11 +847,13 @@ class MinimalWasherCard extends LitElement {
 
     .knob-led {
       position: absolute;
-      top: 4px;
+      top: 8.3%;
       left: 50%;
       transform: translateX(-50%);
-      width: 4px;
-      height: 4px;
+      width: 8.3%;
+      height: 8.3%;
+      min-width: 2.5px;
+      min-height: 2.5px;
       border-radius: 50%;
       z-index: 10;
       transition: all 0.3s ease;
@@ -912,8 +881,10 @@ class MinimalWasherCard extends LitElement {
 
     .drum-area {
       position: relative;
+      flex: 1 1 0;
+      min-height: 0;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      container-type: size;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -921,12 +892,12 @@ class MinimalWasherCard extends LitElement {
     }
 
     .drum-outer-frame {
-      position: absolute;
-      width: 88%;
-      height: 88%;
+      position: relative;
+      width: 89.5cqmin;
+      height: 89.5cqmin;
       border-radius: 50%;
       background: var(--mwc-drum-frame-bg);
-      border: 6px solid var(--mwc-drum-frame-border);
+      border: clamp(3px, 2.4cqmin, 7px) solid var(--mwc-drum-frame-border);
       box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 2px 8px rgba(0,0,0,0.5);
       box-sizing: border-box;
       display: flex;
